@@ -48,4 +48,8 @@ The latest manual snapshot was captured December 26. To avoid a potentially inco
 
 The holiday crate’s asking index rose roughly fivefold while reported sales fell about 77%. That makes the apparent gain difficult to interpret. Thin listings can move asking prices sharply without demonstrating what a buyer paid. The standard crate moved in the opposite direction. Neither series establishes a return on the equips inside.
 
-[Prices from HeneFM](https://henefm.com) for the December comparison. No synchronized palette series was available, so the palette effect remains untested.
+[Prices from HeneFM](https://henefm.com) for the December comparison. Only derived window summaries are shown. The earlier equipment study uses archived coupon-normalized research figures. No synchronized palette series was available, so the palette effect remains untested.
+
+## Next study
+
+Test whether supply, sales volume and palette prices improve forecasts across 300+ equips.
