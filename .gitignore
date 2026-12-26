@@ -8,3 +8,6 @@
 !/requirements.txt
 !/sample_data.csv
 !/analyze.py
+!/equipment.csv
+!/benchmarks.csv
+!/replay.py
