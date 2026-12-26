@@ -6,6 +6,12 @@ Do cheaper NX equips retain more value after a crate leaves rotation? In three o
 
 [238 equipment observations](equipment.csv) · [December market benchmarks](benchmarks.csv) · [Reproduce the equipment analysis](replay.py) · [Methods and fields](METHODOLOGY.md)
 
+## [November study · Crate value and holding periods](NOVEMBER.md)
+
+Teddy Bear’s 11-pull expected value exceeded 35,000 NX on six fully priced November dates, including the maintenance day. Of 50 equips measured from a common entry window, 45 gained before removal and only 10 remained above entry in the later window.
+
+[Daily bundle estimates](november-bundles.csv) · [All 50 item returns](november-holds.csv)
+
 ## How lower-priced items performed
 
 Returns compare coupon-adjusted median prices in the three days before retirement with days 11–13 afterward. They exclude fees. Each cell shows the median change and the number of outcomes observed out of the number selected.
