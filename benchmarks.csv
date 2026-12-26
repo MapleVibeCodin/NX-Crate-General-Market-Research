@@ -1,0 +1,7 @@
+start,end,series,median_ask_index,median_coupon_ratio_index,median_listings,reported_sales
+2026-12-16,2026-12-20,Coupon,100.00,100.00,174,4007
+2026-12-21,2026-12-25,Coupon,100.00,100.00,147,3069
+2026-12-16,2026-12-20,Standard crate,100.00,100.00,25,170
+2026-12-21,2026-12-25,Standard crate,76.70,72.44,110,1335
+2026-12-16,2026-12-20,Holiday crate,100.00,100.00,123,1358
+2026-12-21,2026-12-25,Holiday crate,515.62,501.31,24,315
