@@ -1,0 +1,10 @@
+# Only these reviewed root files belong in the public repository.
+*
+!/.gitignore
+!/README.md
+!/API_USAGE.md
+!/METHODOLOGY.md
+!/DATA_DICTIONARY.md
+!/requirements.txt
+!/sample_data.csv
+!/analyze.py
