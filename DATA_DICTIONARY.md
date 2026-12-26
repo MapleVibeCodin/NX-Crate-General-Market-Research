@@ -1,4 +1,24 @@
-# Daily fields
+# Published research tables
+
+## equipment.csv
+
+Each row represents a crate and equipment name in the December 3 research snapshot. The replay uses the following derived values, rounded to five decimals.
+
+| Column | Meaning |
+|---|---|
+| crate, retirement, item | Rotation, retirement date and equipment name |
+| entry_nx | Entry-window median price in coupon-equivalent NX units |
+| momentum_pct | Percentage change in normalized price from early to entry window |
+| trade_change_pct | Percentage change in trading activity over those windows |
+| mean_trades | Entry-window average reported trades per day |
+| return_pct | Gross coupon-adjusted percentage change to follow-up. Blank means unavailable or ungraded. |
+
+## benchmarks.csv
+
+Each row summarizes five calendar days for one series. Both price indices equal 100 in the first window. The coupon-adjusted index uses daily ratios. Listing counts are medians and sales counts are sums of reported activity. See [methods](METHODOLOGY.md) for details. [Prices from HeneFM](https://henefm.com).
+
+## Separate synthetic tutorial
+
 
 Each synthetic row represents one fictional series on one UTC date. Prices are in mesos. Blank numeric cells mean unavailable. Zero is an observed value only when explicitly recorded.
 
