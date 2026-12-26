@@ -1,34 +1,51 @@
-# NX Market Research
+# NX crate market research
 
-**MapleStory Classic · Personal research proposal · Synthetic demonstration**
+**MapleStory Classic · Research update, December 27, 2026**
 
-Which lower-priced NX equips from randomized boxes retain their value after the box leaves rotation? This project tests whether changes in supply, reported sales, 5-slot coupon prices and palette prices improve a simple forecast of resale value.
+Do cheaper NX equips retain more value after a crate leaves rotation? In three of four historical crates, the cheapest quarter had a lower median return than the remaining equips. In Teddy Bear, the cheapest quarter lost less. The sample spans just three retirement dates, so price alone is a weak basis for deciding what to hold.
 
-## For HeneFM reviewers
+[238 equipment observations](equipment.csv) · [December market benchmarks](benchmarks.csv) · [Reproduce the equipment analysis](replay.py) · [HeneFM access request](API_USAGE.md)
 
-This is a private, non-commercial research proposal with a public demonstration. I want to understand which items I already own may be worth holding. The project has no live listing scanner, deal alerts, automated trading or public data feed.
+## How lower-priced items performed
 
-| Review topic | Plan |
-| --- | --- |
-| Scope | 300+ box equips plus coupon and palette benchmarks, up to 90 days per item |
-| Access requested | Daily `history` only for the initial study |
-| Hosting | Offline Python demo. No server deployed. Local API use would require HeneFM's approval. |
-| Storage | Only synthetic records in this repository. Bulk retention and AI-assisted analysis require separate confirmation. |
-| Attribution for future authorized outputs | [Prices from HeneFM](https://henefm.com) |
+Returns compare coupon-adjusted median prices in the three days before retirement with days 11–13 afterward. They exclude fees. Each cell shows the median change and the number of outcomes observed out of the number selected.
 
-Read the [API and data handling plan](API_USAGE.md), [study design](METHODOLOGY.md) and [field definitions](DATA_DICTIONARY.md).
+| Crate | Retirement | Cheapest quarter | Remaining equips |
+|---|---|---:|---:|
+| Founder | Oct 28 | +3.89% (12/12) | +21.87% (38/38) |
+| Grand Launch | Nov 4 | +44.68% (10/12) | +131.25% (33/36) |
+| Halloween | Nov 4 | +60.28% (10/10) | +102.74% (30/30) |
+| Teddy Bear | Nov 18 | −14.67% (11/12) | −18.90% (38/38) |
 
-## Run the example
+The December 3 research snapshot contains 188 historical item–crate pairs and 50 Black Friday entries. Six historical outcomes are missing. The snapshot has no Black Friday follow-up values, so all 50 remain ungraded here. These observations describe past rotations.
 
-With Python 3.9 or newer, run `python analyze.py` in this directory. No account, key, network access or package installation is needed.
+## Which signals found the five biggest gainers?
 
-The [fictional sample](sample_data.csv) follows two equips and two benchmarks over 14 days. The script compares the median daily reported sale price across two weeks. It skips missing observations and reports coverage.
+A hit means a selection landed among that crate’s five highest observed returns. Each rule selected five items per crate.
 
-| Fictional series | Week 1 median | Week 2 median | Change |
-| --- | ---: | ---: | ---: |
-| Equip A | 100,000 | 120,000 | +20% |
-| Equip B | 100,000 | 95,000 | −5% |
-| 5-slot coupon | 500,000 | 550,000 | +10% |
-| Palette | 200,000 | 200,000 | 0% |
+| Selection rule | Founder | Grand Launch | Halloween | Teddy Bear | Hits |
+|---|---:|---:|---:|---:|---:|
+| Highest reported trading volume | 2 | 1 | 1 | 1 | 5/20 |
+| Stronger price momentum relative to volume growth | 2 | 1 | 3 | 0 | 6/20 |
 
-All figures are invented to illustrate the calculation. They provide no evidence of predictive performance.
+The second rule gained two hits in Halloween and lost one in Teddy Bear. It was one of 16 rules explored on these same crates. The one-hit difference needs testing on new rotations.
+
+## December market check
+
+The latest manual snapshot was captured December 26. To avoid a potentially incomplete final day, this comparison uses December 16–20 and December 21–25. Each series starts at 100. The index compares five-day medians of daily typical asking prices.
+
+| Series | Later ask index | Later coupon-adjusted index | Median listings, earlier → later | Reported sales, earlier → later |
+|---|---:|---:|---:|---:|
+| Selective 5-slot Coupon | 100.00 | 100.00 | 174 → 147 | 4,007 → 3,069 |
+| Mystery Fashion Crate | 76.70 | 72.44 | 25 → 110 | 170 → 1,335 |
+| Holiday Mystery Fashion Crate | 515.62 | 501.31 | 123 → 24 | 1,358 → 315 |
+
+The holiday crate’s asking index rose roughly fivefold while reported sales fell about 77%. That makes the apparent gain difficult to interpret. Thin listings can move asking prices sharply without demonstrating what a buyer paid. The standard crate moved in the opposite direction. Neither series establishes a return on the equips inside.
+
+[Prices from HeneFM](https://henefm.com) for the December comparison. Only derived window summaries are shown. The earlier equipment study uses archived coupon-normalized research figures. No synchronized palette series was available, so the palette effect remains untested.
+
+## Reproduce and review
+
+Run `python replay.py` with Python 3.9+ to reproduce the equipment tables offline. See [methods](METHODOLOGY.md) and [field definitions](DATA_DICTIONARY.md). The older `analyze.py` and `sample_data.csv` are a separate fictional tutorial and contribute no observations to these results.
+
+This is a personal, non-commercial study of items I may hold. I am requesting daily history for a broader 300+ equip study. No live scanner, underpriced listing alerts or automated trades are involved. Hosting, retention and AI-assisted analysis of future API data remain subject to HeneFM approval.
