@@ -4,7 +4,7 @@
 
 Do cheaper NX equips retain more value after a crate leaves rotation? In three of four historical crates, the cheapest quarter had a lower median return than the remaining equips. In Teddy Bear, the cheapest quarter lost less. The sample spans just three retirement dates, so price alone is a weak basis for deciding what to hold.
 
-[238 equipment observations](equipment.csv) · [December market benchmarks](benchmarks.csv) · [Reproduce the equipment analysis](replay.py) · [HeneFM access request](API_USAGE.md)
+[238 equipment observations](equipment.csv) · [December market benchmarks](benchmarks.csv) · [Reproduce the equipment analysis](replay.py) · [Methods and fields](METHODOLOGY.md)
 
 ## How lower-priced items performed
 
@@ -44,8 +44,10 @@ The holiday crate’s asking index rose roughly fivefold while reported sales fe
 
 [Prices from HeneFM](https://henefm.com) for the December comparison. Only derived window summaries are shown. The earlier equipment study uses archived coupon-normalized research figures. No synchronized palette series was available, so the palette effect remains untested.
 
-## Reproduce and review
+## Reproduce the results
 
-Run `python replay.py` with Python 3.9+ to reproduce the equipment tables offline. See [methods](METHODOLOGY.md) and [field definitions](DATA_DICTIONARY.md). The older `analyze.py` and `sample_data.csv` are a separate fictional tutorial and contribute no observations to these results.
+Run `python replay.py` with Python 3.9 or newer. The script uses only the standard library and reads [equipment.csv](equipment.csv).
 
-This is a personal, non-commercial study of items I may hold. I am requesting daily history for a broader 300+ equip study. No live scanner, underpriced listing alerts or automated trades are involved. Hosting, retention and AI-assisted analysis of future API data remain subject to HeneFM approval.
+## Next study
+
+Test whether supply, sales volume and palette prices improve forecasts across 300+ equips. This personal study requests up to 90 days of daily HeneFM `history` per item. Local collection, retention and AI-assisted analysis of API data are pending approval.
