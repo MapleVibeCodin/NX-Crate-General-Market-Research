@@ -1,44 +1,51 @@
-# NX crate market research
+# MapleStory Classic | NX equipment valuation and liquidity
 
-**MapleStory Classic · Research update, December 27, 2026**
+**Event study of fashion crate retirements · October–December 2026**
 
-Do cheaper NX equips retain more value after a crate leaves rotation? In three of four historical crates, the cheapest quarter had a lower median return than the remaining equips. In Teddy Bear, the cheapest quarter lost less. The sample spans just three retirement dates, so price alone is a weak basis for deciding what to hold.
+Does low entry price predict higher returns after a crate leaves the cash shop? The lowest-priced quarter of equipment underperformed the rest in **three of four rotations**. Grand Launch illustrates why the benchmark matters. The cheapest items gained 44.68% in coupon-adjusted terms, yet trailed the rest of the crate by 86.57 percentage points. In Teddy Bear, the only rotation where cheaper items outperformed, both groups lost value.
 
-[238 equipment observations](equipment.csv) · [December market benchmarks](benchmarks.csv) · [Reproduce the equipment analysis](replay.py) · [Methods and fields](METHODOLOGY.md)
+[November research report](NOVEMBER.md) · [Equipment data](equipment.csv) · [Market benchmarks](benchmarks.csv) · [Methodology](METHODOLOGY.md) · [Python analysis](replay.py)
 
-## [November study · Crate value and holding periods](NOVEMBER.md)
+## Event study | Returns by entry price
 
-Teddy Bear’s 11-pull expected value exceeded 35,000 NX on six fully priced November dates, including the maintenance day. Of 50 equips measured from a common entry window, 45 gained before removal and only 10 remained above entry in the later window.
+The Selective 5-slot Coupon provides a daily benchmark for the exchange rate between mesos and NX. We divide each item's meso price by the same-day coupon price and multiply by 5,000. This measures how much NX purchasing power the item retained as the exchange rate changed.
 
-[Daily bundle estimates](november-bundles.csv) · [All 50 item returns](november-holds.csv)
+For each item, we compare the median adjusted price over the last three days before retirement with the median on days 11–13 afterward. Returns are gross of fees. The spread is the lower quartile’s median return minus the remaining items’ median return, in percentage points.
 
-## How lower-priced items performed
+| Crate | Retirement | Lowest quartile | Remaining items | Spread | Outcomes |
+|---|---|---:|---:|---:|---:|
+| Founder | Oct 28 | +3.89% | +21.87% | −17.98 pp | 50/50 |
+| Grand Launch | Nov 4 | +44.68% | +131.25% | −86.57 pp | 43/48 |
+| Halloween | Nov 4 | +60.28% | +102.74% | −42.47 pp | 40/40 |
+| Teddy Bear | Nov 18 | −14.67% | −18.90% | +4.23 pp | 49/50 |
 
-Returns compare coupon-adjusted median prices in the three days before retirement with days 11–13 afterward. They exclude fees. Each cell shows the median change and the number of outcomes observed out of the number selected.
+**Coverage.** The December 3 dataset contains 238 item–crate pairs. Of 188 eligible historical observations, 182 have measured returns. Six lack follow-up data, potentially biasing results toward more liquid items. The remaining 50 Black Friday entries await follow-up. Two crates retired on November 4, leaving only three distinct event dates.
 
-| Crate | Retirement | Cheapest quarter | Remaining equips |
-|---|---|---:|---:|
-| Founder | Oct 28 | +3.89% (12/12) | +21.87% (38/38) |
-| Grand Launch | Nov 4 | +44.68% (10/12) | +131.25% (33/36) |
-| Halloween | Nov 4 | +60.28% (10/10) | +102.74% (30/30) |
-| Teddy Bear | Nov 18 | −14.67% (11/12) | −18.90% (38/38) |
+## Signal evaluation | Trading volume and momentum
 
-The December 3 research snapshot contains 188 historical item–crate pairs and 50 Black Friday entries. Six historical outcomes are missing. The snapshot has no Black Friday follow-up values, so all 50 remain ungraded here. These observations describe past rotations.
+Each rule selects five items per crate using information available before retirement. Precision at five measures how many selections subsequently ranked among the five highest observed returns. The second rule subtracts the rank of trade growth from the rank of price momentum within each crate.
 
-## Which signals found the five biggest gainers?
-
-A hit means a selection landed among that crate’s five highest observed returns. Each rule selected five items per crate.
-
-| Selection rule | Founder | Grand Launch | Halloween | Teddy Bear | Hits |
+| Ranking rule | Founder | Grand Launch | Halloween | Teddy Bear | Overall precision |
 |---|---:|---:|---:|---:|---:|
-| Highest reported trading volume | 2 | 1 | 1 | 1 | 5/20 |
-| Stronger price momentum relative to volume growth | 2 | 1 | 3 | 0 | 6/20 |
+| Trading volume | 2/5 | 1/5 | 1/5 | 1/5 | 25% (5/20) |
+| Price momentum less trade growth, by rank | 2/5 | 1/5 | 3/5 | 0/5 | 30% (6/20) |
 
-The second rule gained two hits in Halloween and lost one in Teddy Bear. It was one of 16 rules explored on these same crates. The one-hit difference needs testing on new rotations.
+The second rule gained two hits in Halloween and lost one in Teddy Bear. We explored 16 rules on the same sample, so the single additional hit offers limited evidence of predictive value. A prospective test needs new retirement dates and rules fixed before outcomes are observed.
 
-## December market check
+## November | Bundle valuation and holding periods
 
-The latest manual snapshot was captured December 26. To avoid a potentially incomplete final day, this comparison uses December 16–20 and December 21–25. Each series starts at 100. The index compares five-day medians of daily typical asking prices.
+Opening a bundle and holding its contents expose the player to different risks. The first depends on the probability-weighted resale value of all possible rewards. The second depends on the price path and liquidity of each item.
+
+- **Bundle valuation.** Estimated gross value exceeded the 35,000 NX cost of 11 Teddy Bear crates on six of 14 fully priced dates. One was the maintenance day, when daily prices may include trades after the sale closed. The calculation requires price coverage for 100% of pull probability and a same-day coupon benchmark.
+- **Holding period.** Using November 8–10 as a common entry window, the median return across 50 Teddy Bear items fell from +26.26% on November 15–17 to −3.89% on November 22–24. Of 45 initial gainers, 35 finished below entry. This earlier entry window differs from the retirement study above.
+
+[Full November analysis](NOVEMBER.md) · [Daily bundle estimates](november-bundles.csv) · [Item-level holding returns](november-holds.csv)
+
+## December | Asking prices and market liquidity
+
+[Prices from HeneFM](https://henefm.com/) · [Five-day market summaries](benchmarks.csv)
+
+Each price index sets December 16–20 to 100 and reports December 21–25 relative to that base. The adjusted index uses the median of daily price-to-coupon ratios. Listings are daily medians and reported sales are five-day totals.
 
 | Series | Later ask index | Later coupon-adjusted index | Median listings, earlier → later | Reported sales, earlier → later |
 |---|---:|---:|---:|---:|
@@ -46,10 +53,8 @@ The latest manual snapshot was captured December 26. To avoid a potentially inco
 | Mystery Fashion Crate | 76.70 | 72.44 | 25 → 110 | 170 → 1,335 |
 | Holiday Mystery Fashion Crate | 515.62 | 501.31 | 123 → 24 | 1,358 → 315 |
 
-The holiday crate’s asking index rose roughly fivefold while reported sales fell about 77%. That makes the apparent gain difficult to interpret. Thin listings can move asking prices sharply without demonstrating what a buyer paid. The standard crate moved in the opposite direction. Neither series establishes a return on the equips inside.
+The Holiday Mystery Fashion Crate’s coupon-adjusted asking index rose to 501.31 while reported sales fell 76.8%. With median listings down from 123 to 24, the remaining asks provide weak evidence of what sellers could realize. The standard crate showed the reverse pattern as listings and sales expanded. These indices measure crate asking prices, distinct from the resale returns on individual rewards.
 
-[Prices from HeneFM](https://henefm.com) for the December comparison. Only derived window summaries are shown. The earlier equipment study uses archived coupon-normalized research figures. No synchronized palette series was available, so the palette effect remains untested.
+## Research agenda
 
-## Next study
-
-Test whether supply, sales volume and palette prices improve forecasts across 300+ equips.
+The next study will test whether listing exposure, reported sales and Mystery Palette conversion value improve forecasts across 300+ equips. The current sample lacks a synchronized palette series. Future tests will compare each model with an unchanged-price forecast on later rotations and report forecast error alongside the share of items with observable outcomes.
